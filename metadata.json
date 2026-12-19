@@ -1,0 +1,6 @@
+{
+  "name": "НОТА — specialty-кофейня в Москве",
+  "description": "Атмосферная городская specialty-кофейня на Покровке в Москве: авторский кофе, собственная выпечка, бронирование столиков и предзаказ навынос.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

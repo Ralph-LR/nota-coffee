@@ -1,0 +1,129 @@
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Menu, X } from 'lucide-react';
+import { SHOP_CONFIG } from '../shopConfig';
+
+interface HeaderProps {
+  cartCount: number;
+  onOpenModal: (tab?: 'booking' | 'preorder') => void;
+}
+
+export function Header({ cartCount, onOpenModal }: HeaderProps) {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const handleLinkClick = () => setMobileOpen(false);
+  const glassActive = scrolled || mobileOpen;
+
+  return (
+    <header className="fixed top-0 inset-x-0 z-40 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
+      <div
+        className={`pointer-events-auto max-w-6xl mx-auto px-5 sm:px-7 h-15 md:h-[68px] rounded-2xl flex items-center justify-between gap-8 transition-all duration-300 ${
+          glassActive
+            ? 'liquid-glass-header'
+            : 'bg-white/[0.03] backdrop-blur-xl border border-white/[0.08]'
+        }`}
+      >
+        {/* Zone 1: Single text element wordmark */}
+        <a
+          href="#top"
+          className="font-display text-xl sm:text-2xl tracking-[0.2em] font-semibold text-[#f6f2ed] whitespace-nowrap shrink-0"
+        >
+          {SHOP_CONFIG.brand.name}
+        </a>
+
+        {/* Zone 2: Concise single-line navigation links */}
+        <nav
+          aria-label="Основная навигация"
+          className="hidden md:flex items-center gap-8 text-sm font-medium text-[#b8ada1]"
+        >
+          {SHOP_CONFIG.navigation.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="relative py-1 whitespace-nowrap shrink-0 hover:text-[#faf6f1] transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1px] after:w-0 hover:after:w-full after:bg-[#d49860] after:transition-all after:duration-200"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        {/* Zone 3: Single high-contrast shimmering primary CTA */}
+        <div className="flex items-center gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false);
+              onOpenModal(cartCount > 0 ? 'preorder' : 'booking');
+            }}
+            className="hidden sm:inline-flex shimmer-btn shimmer-btn-dark liquid-btn-primary items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-full cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <span className="relative z-10 inline-flex items-center gap-2">
+              <span>Забронировать / Заказать</span>
+              {cartCount > 0 && (
+                <span className="tabular-nums text-xs opacity-70">({cartCount})</span>
+              )}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? 'Закрыть меню' : 'Открыть меню'}
+            aria-expanded={mobileOpen}
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl text-[#f6f2ed] hover:bg-white/10 cursor-pointer transition-colors"
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile floating Liquid Glass drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.98 }}
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            className="pointer-events-auto md:hidden max-w-6xl mx-auto mt-2.5 rounded-2xl liquid-glass overflow-hidden px-5 pb-6 pt-3"
+          >
+            <nav className="relative z-10 flex flex-col" aria-label="Мобильная навигация">
+              {SHOP_CONFIG.navigation.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={handleLinkClick}
+                  className="py-3.5 text-base font-medium text-[#f5f1ec] border-b border-[var(--border-hairline)] last:border-b-0"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenModal(cartCount > 0 ? 'preorder' : 'booking');
+              }}
+              className="relative z-10 mt-5 w-full min-h-[46px] px-5 py-3 text-sm font-semibold rounded-full shimmer-btn shimmer-btn-dark liquid-btn-primary cursor-pointer whitespace-nowrap"
+            >
+              <span className="relative z-10">
+                {cartCount > 0
+                  ? `Забронировать / Заказать (${cartCount})`
+                  : 'Забронировать / Заказать'}
+              </span>
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}

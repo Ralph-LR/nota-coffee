@@ -1,0 +1,213 @@
+/**
+ * Все данные кофейни (название, адрес, телефон, рейтинг, меню, модификаторы,
+ * КБЖУ, часы работы, акции, ссылки и 152-ФЗ) вынесены в SHOP_CONFIG (./shopConfig.ts).
+ */
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
+import { AboutGallerySection } from './components/AboutGallerySection';
+import { AmbientBackdrop } from './components/AmbientBackdrop';
+import { BookingModal, type ModalTab } from './components/BookingModal';
+import { ContactsSection } from './components/ContactsSection';
+import { FloatingCartBar } from './components/FloatingCartBar';
+import { Header } from './components/Header';
+import { HeroSection } from './components/HeroSection';
+import { LegalModal } from './components/LegalModal';
+import { LiquidGlassDefs } from './components/LiquidGlassDefs';
+import { MenuSection } from './components/MenuSection';
+import { ProductDetailModal } from './components/ProductDetailModal';
+import { PromoAppSection } from './components/PromoAppSection';
+import { Toast, type ToastState } from './components/Toast';
+import { useLenisScroll } from './hooks/useLenisScroll';
+import {
+  createDefaultCartItem,
+  type CartItem,
+  type LegalDocId,
+  type MenuItem,
+} from './shopConfig';
+
+const CART_STORAGE_KEY = 'nota_order_cart_v2';
+
+function loadInitialCart(): CartItem[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const saved = localStorage.getItem(CART_STORAGE_KEY);
+    if (!saved) return [];
+    const parsed = JSON.parse(saved);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(
+      (x): x is CartItem =>
+        Boolean(x) &&
+        typeof x.key === 'string' &&
+        typeof x.itemId === 'string' &&
+        typeof x.name === 'string' &&
+        typeof x.unitPrice === 'number' &&
+        typeof x.qty === 'number' &&
+        x.qty > 0
+    );
+  } catch {
+    return [];
+  }
+}
+
+export default function App() {
+  const [cartItems, setCartItems] = useState<CartItem[]>(loadInitialCart);
+  const [selectedProduct, setSelectedProduct] = useState<MenuItem | null>(null);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modalTab, setModalTab] = useState<ModalTab>('booking');
+  const [legalDoc, setLegalDoc] = useState<LegalDocId | null>(null);
+  const [promoPrefill, setPromoPrefill] = useState('');
+  const [toast, setToast] = useState<ToastState | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
+
+  const anyModalOpen = modalOpen || legalDoc !== null || selectedProduct !== null;
+
+  // Smooth inertial scroll via Lenis (pauses whenever any modal is open)
+  useLenisScroll(anyModalOpen);
+
+  useEffect(() => {
+    document.documentElement.classList.add('dark');
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
+    } catch {
+      // ignore storage failure
+    }
+  }, [cartItems]);
+
+  const showToast = useCallback((message: string, kind: 'success' | 'info' = 'success') => {
+    setToast({ message, kind });
+    if (toastTimerRef.current) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = window.setTimeout(() => {
+      setToast(null);
+    }, 2800);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleAddConfiguredItem = useCallback(
+    (incoming: CartItem) => {
+      setCartItems((prev) => {
+        const idx = prev.findIndex((entry) => entry.key === incoming.key);
+        if (idx >= 0) {
+          const updated = [...prev];
+          updated[idx] = { ...updated[idx], qty: updated[idx].qty + incoming.qty };
+          return updated;
+        }
+        return [...prev, incoming];
+      });
+      const details = [incoming.volumeLabel, incoming.milkLabel, incoming.syrupLabel]
+        .filter(Boolean)
+        .join(', ');
+      showToast(`«${incoming.name}» (${details}) добавлено`);
+    },
+    [showToast]
+  );
+
+  const handleQuickAdd = useCallback(
+    (item: MenuItem) => {
+      handleAddConfiguredItem(createDefaultCartItem(item));
+    },
+    [handleAddConfiguredItem]
+  );
+
+  const handleUpdateItemQty = useCallback((key: string, delta: number) => {
+    setCartItems((prev) =>
+      prev
+        .map((entry) => (entry.key === key ? { ...entry, qty: entry.qty + delta } : entry))
+        .filter((entry) => entry.qty > 0)
+    );
+  }, []);
+
+  const handleClearCart = useCallback(() => {
+    setCartItems([]);
+  }, []);
+
+  const handleOpenModal = useCallback((tab: ModalTab = 'booking') => {
+    setModalTab(tab);
+    setModalOpen(true);
+  }, []);
+
+  const handleApplyPromoAndOrder = useCallback((code: string) => {
+    setPromoPrefill(code);
+    setModalTab('preorder');
+    setModalOpen(true);
+  }, []);
+
+  const { cartCount, cartTotal } = useMemo(() => {
+    let count = 0;
+    let total = 0;
+    for (const entry of cartItems) {
+      count += entry.qty;
+      total += entry.unitPrice * entry.qty;
+    }
+    return { cartCount: count, cartTotal: total };
+  }, [cartItems]);
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-transparent text-[#f5f1ec] overflow-x-clip">
+        <AmbientBackdrop />
+        <LiquidGlassDefs />
+        <Header cartCount={cartCount} onOpenModal={handleOpenModal} />
+
+        <main>
+          <HeroSection />
+          <MenuSection
+            cartItems={cartItems}
+            onQuickAdd={handleQuickAdd}
+            onSelectItem={setSelectedProduct}
+          />
+          <AboutGallerySection />
+          <PromoAppSection
+            onNotify={showToast}
+            onApplyPromoAndOrder={handleApplyPromoAndOrder}
+          />
+          <ContactsSection onOpenLegal={setLegalDoc} />
+        </main>
+
+        {/* Floating Liquid Glass bottom cart pill */}
+        <FloatingCartBar
+          count={cartCount}
+          total={cartTotal}
+          hidden={anyModalOpen}
+          onOpen={() => handleOpenModal('preorder')}
+        />
+
+        {/* Large glass Product Detail modal */}
+        <ProductDetailModal
+          item={selectedProduct}
+          onClose={() => setSelectedProduct(null)}
+          onAddConfiguredItem={handleAddConfiguredItem}
+        />
+
+        <BookingModal
+          isOpen={modalOpen}
+          activeTab={modalTab}
+          onTabChange={setModalTab}
+          onClose={() => setModalOpen(false)}
+          cartItems={cartItems}
+          onUpdateItemQty={handleUpdateItemQty}
+          onQuickAddItem={handleQuickAdd}
+          onClearCart={handleClearCart}
+          initialPromoCode={promoPrefill}
+          onOpenLegal={setLegalDoc}
+          onNotify={showToast}
+        />
+
+        <LegalModal docId={legalDoc} onClose={() => setLegalDoc(null)} />
+
+        <Toast toast={toast} />
+      </div>
+    </MotionConfig>
+  );
+}
