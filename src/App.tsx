@@ -1,5 +1,5 @@
 /**
- * Все данные кофейни (название, адрес, телефон, рейтинг, меню, модификаторы,
+ * Все данные кофейни (название, адрес, телефон, рейтинг, меню, фото, модификаторы,
  * КБЖУ, часы работы, акции, ссылки и 152-ФЗ) вынесены в SHOP_CONFIG (./shopConfig.ts).
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -18,6 +18,7 @@ import { ProductDetailModal } from './components/ProductDetailModal';
 import { PromoAppSection } from './components/PromoAppSection';
 import { Toast, type ToastState } from './components/Toast';
 import { useLenisScroll } from './hooks/useLenisScroll';
+import { useMoscowSchedule } from './hooks/useMoscowSchedule';
 import {
   createDefaultCartItem,
   type CartItem,
@@ -50,6 +51,8 @@ function loadInitialCart(): CartItem[] {
 }
 
 export default function App() {
+  const schedule = useMoscowSchedule();
+
   const [cartItems, setCartItems] = useState<CartItem[]>(loadInitialCart);
   const [selectedProduct, setSelectedProduct] = useState<MenuItem | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
@@ -158,10 +161,18 @@ export default function App() {
       <div className="relative min-h-screen bg-transparent text-[#f5f1ec] overflow-x-clip">
         <AmbientBackdrop />
         <LiquidGlassDefs />
-        <Header cartCount={cartCount} onOpenModal={handleOpenModal} />
+        <Header
+          cartCount={cartCount}
+          isShopOpen={schedule.isShopOpen}
+          shopStatusLabel={schedule.shopStatusLabel}
+          onOpenModal={handleOpenModal}
+        />
 
         <main>
-          <HeroSection />
+          <HeroSection
+            isShopOpen={schedule.isShopOpen}
+            shopStatusLabel={schedule.shopStatusLabel}
+          />
           <MenuSection
             cartItems={cartItems}
             onQuickAdd={handleQuickAdd}

@@ -2,13 +2,17 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { SHOP_CONFIG } from '../shopConfig';
+import { BrandMark } from './BrandMark';
+import { LiveStatusBadge } from './LiveStatusBadge';
 
 interface HeaderProps {
   cartCount: number;
+  isShopOpen: boolean;
+  shopStatusLabel: string;
   onOpenModal: (tab?: 'booking' | 'preorder') => void;
 }
 
-export function Header({ cartCount, onOpenModal }: HeaderProps) {
+export function Header({ cartCount, isShopOpen, shopStatusLabel, onOpenModal }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -31,13 +35,21 @@ export function Header({ cartCount, onOpenModal }: HeaderProps) {
             : 'bg-white/[0.03] backdrop-blur-xl border border-white/[0.08]'
         }`}
       >
-        {/* Zone 1: Single text element wordmark */}
-        <a
-          href="#top"
-          className="font-display text-xl sm:text-2xl tracking-[0.2em] font-semibold text-[#f6f2ed] whitespace-nowrap shrink-0"
-        >
-          {SHOP_CONFIG.brand.name}
-        </a>
+        {/* Zone 1: Geometric brand emblem + wordmark + live status dot */}
+        <div className="flex items-center gap-3.5 min-w-0 shrink-0">
+          <a
+            href="#top"
+            className="inline-flex items-center gap-2.5 font-display text-xl sm:text-2xl tracking-[0.2em] font-semibold text-[#f6f2ed] whitespace-nowrap shrink-0"
+          >
+            <span className="w-8 h-8 rounded-xl bg-white/[0.06] border border-white/[0.12] flex items-center justify-center shrink-0">
+              <BrandMark className="w-5 h-5" strokeWidth={2.4} />
+            </span>
+            <span>{SHOP_CONFIG.brand.name}</span>
+          </a>
+          <div className="hidden lg:inline-flex">
+            <LiveStatusBadge isOpen={isShopOpen} label={shopStatusLabel} />
+          </div>
+        </div>
 
         {/* Zone 2: Concise single-line navigation links */}
         <nav

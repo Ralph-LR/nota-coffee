@@ -12,6 +12,7 @@ import {
   type MenuItem,
   type MenuItemCategory,
 } from '../shopConfig';
+import { BrandMark } from './BrandMark';
 import { ResilientImage } from './ResilientImage';
 
 interface ProductDetailModalProps {
@@ -67,10 +68,8 @@ export function ProductDetailModal({
         }
       }
     };
-    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = '';
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [item, onClose, kbjuOpen]);
@@ -152,7 +151,8 @@ export function ProductDetailModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.24 }}
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-black/78 backdrop-blur-md"
+          data-lenis-prevent
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-black/78 backdrop-blur-md overscroll-contain"
           role="dialog"
           aria-modal="true"
           aria-label={item.name}
@@ -165,7 +165,8 @@ export function ProductDetailModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.97 }}
             transition={{ type: 'spring', stiffness: 320, damping: 29 }}
-            className="relative w-full max-w-5xl max-h-[92svh] overflow-y-auto rounded-t-[2rem] sm:rounded-[2rem] liquid-glass border border-white/[0.12] bg-[#0e0c0a]/90 shadow-[0_40px_100px_-20px_rgba(0,0,0,0.95)]"
+            data-lenis-prevent
+            className="relative w-full max-w-5xl max-h-[92svh] overflow-y-auto overscroll-contain rounded-t-[2rem] sm:rounded-[2rem] liquid-glass border border-white/[0.12] bg-[#0e0c0a]/90 shadow-[0_40px_100px_-20px_rgba(0,0,0,0.95)]"
           >
             <span className="liquid-refract-edge" aria-hidden="true" />
 
@@ -179,87 +180,90 @@ export function ProductDetailModal({
               <X className="w-5 h-5" />
             </button>
 
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12">
-              {/* Left visual slot: ready for real photo or .glb 3D model */}
-              <div className="lg:col-span-5 relative min-h-[250px] sm:min-h-[320px] lg:min-h-[560px] overflow-hidden border-b lg:border-b-0 lg:border-r border-white/[0.08] bg-[#0b0a09] flex items-center justify-center">
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(212,152,96,0.2)_0%,rgba(92,58,32,0.08)_44%,transparent_72%)]"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-10 bottom-14 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"
-                />
-
-                {hasPhoto ? (
-                  <ResilientImage
-                    src={item.photoUrl!}
-                    alt={item.photoAlt || item.name}
-                    className="relative z-10 w-full h-full object-cover"
-                    containerClassName="w-full h-full"
-                    fallbackLabel={item.name}
+            <div className="relative z-10 flex flex-col lg:flex-row">
+              {/* Left visual slot: padded glass frame ready for real photo or .glb 3D model */}
+              <div className="lg:w-[44%] shrink-0 p-5 sm:p-6 border-b border-white/10 lg:border-b-0 lg:border-r lg:border-white/10 bg-[#0b0a09]/55 flex items-center justify-center">
+                <div className="relative w-full aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[480px] rounded-2xl border border-white/10 overflow-hidden bg-[#0b0a09] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),inset_0_0_28px_rgba(0,0,0,0.48),0_20px_44px_-18px_rgba(0,0,0,0.85)] flex items-center justify-center">
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(212,152,96,0.2)_0%,rgba(92,58,32,0.08)_44%,transparent_72%)]"
                   />
-                ) : hasModel ? (
-                  <div className="relative z-10 p-8 text-center flex flex-col items-center justify-center gap-4">
-                    <div className="w-24 h-24 rounded-3xl liquid-glass-btn flex items-center justify-center text-[#d49860]">
-                      <Box className="w-10 h-10" strokeWidth={1.3} />
-                    </div>
-                    <div className="space-y-1.5 max-w-[260px]">
-                      <p className="text-xs font-medium tracking-[0.18em] text-[#e0b284]">
-                        3D-ПРЕВЬЮ (.GLB)
-                      </p>
-                      <p className="text-xs text-[#9c9084] break-all">{item.modelUrl}</p>
-                    </div>
-                  </div>
-                ) : (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.94 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.6, ease: APPLE_EASE }}
-                    className="relative z-10 p-8 flex flex-col items-center justify-center text-center"
-                  >
-                    <div className="relative w-36 h-36 sm:w-48 sm:h-48 rounded-[2rem] border border-white/[0.12] bg-gradient-to-b from-white/[0.06] to-white/[0.015] backdrop-blur-xl shadow-[0_32px_70px_-20px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.22)] flex flex-col items-center justify-center gap-2">
-                      <span
-                        aria-hidden="true"
-                        className="absolute inset-3 rounded-[1.35rem] border border-white/[0.05] pointer-events-none"
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-x-10 bottom-14 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"
+                  />
+
+                  {hasPhoto ? (
+                    <>
+                      <ResilientImage
+                        src={item.photoUrl!}
+                        alt={item.photoAlt || item.name}
+                        className="relative z-10 w-full h-full object-cover"
+                        containerClassName="absolute inset-0 w-full h-full"
+                        markSize="lg"
                       />
-                      <span className="font-display text-6xl sm:text-7xl font-medium text-[#f5f1ec]/85 leading-none select-none">
-                        {SHOP_CONFIG.brand.monogram}
-                      </span>
-                      <span className="text-[11px] font-medium tracking-[0.22em] text-[#d49860] tabular-nums">
-                        {activeVolume.amountLabel.toUpperCase()}
-                      </span>
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 z-10 bg-gradient-to-t from-[#0b0a09]/70 via-transparent to-[#0b0a09]/25 pointer-events-none"
+                      />
+                    </>
+                  ) : hasModel ? (
+                    <div className="relative z-10 p-8 text-center flex flex-col items-center justify-center gap-4">
+                      <div className="w-24 h-24 rounded-3xl liquid-glass-btn flex items-center justify-center text-[#d49860]">
+                        <Box className="w-10 h-10" strokeWidth={1.3} />
+                      </div>
+                      <div className="space-y-1.5 max-w-[260px]">
+                        <p className="text-xs font-medium tracking-[0.18em] text-[#e0b284]">
+                          3D-ПРЕВЬЮ (.GLB)
+                        </p>
+                        <p className="text-xs text-[#9c9084] break-all">{item.modelUrl}</p>
+                      </div>
                     </div>
+                  ) : (
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.94 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.6, ease: APPLE_EASE }}
+                      className="relative z-10 p-8 flex flex-col items-center justify-center text-center"
+                    >
+                      <div className="relative w-36 h-36 sm:w-48 sm:h-48 rounded-[2rem] border border-white/[0.12] bg-gradient-to-b from-white/[0.06] to-white/[0.015] backdrop-blur-xl shadow-[0_32px_70px_-20px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.22)] flex flex-col items-center justify-center gap-3">
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-3 rounded-[1.35rem] border border-white/[0.05] pointer-events-none"
+                        />
+                        <BrandMark className="w-16 h-16 sm:w-20 sm:h-20" strokeWidth={1.7} />
+                        <span className="text-[11px] font-medium tracking-[0.22em] text-[#d49860] tabular-nums">
+                          {activeVolume.amountLabel.toUpperCase()}
+                        </span>
+                      </div>
 
-                    <div className="mt-7 space-y-1.5">
-                      <p className="text-[11px] tracking-[0.2em] text-[#a99e92]">
-                        {item.flavorProfile
-                          ? item.flavorProfile.toUpperCase()
-                          : CATEGORY_LABELS[item.category]}
-                      </p>
-                      <p className="text-[11px] text-[#6f6459]">
-                        Слот под фото или 3D-модель .glb
-                      </p>
-                    </div>
-                  </motion.div>
-                )}
-
-                {/* Top-left subtle glass badges */}
-                <div className="absolute top-5 left-5 z-20 flex flex-wrap items-center gap-2">
-                  <span className="px-3 py-1 rounded-full text-[11px] font-medium tracking-[0.14em] text-[#e7ddd2] bg-black/45 border border-white/[0.12] backdrop-blur-xl">
-                    {CATEGORY_LABELS[item.category]}
-                  </span>
-                  {item.isPopular && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium text-[#f1c496] bg-[#d49860]/[0.2] border border-[#d49860]/[0.35] backdrop-blur-xl">
-                      <Flame className="w-3 h-3" />
-                      <span>Часто берут</span>
-                    </span>
+                      <div className="mt-7">
+                        <p className="text-[11px] tracking-[0.2em] text-[#a99e92]">
+                          {item.flavorProfile
+                            ? item.flavorProfile.toUpperCase()
+                            : CATEGORY_LABELS[item.category]}
+                        </p>
+                      </div>
+                    </motion.div>
                   )}
+
+                  {/* Inner top-left subtle glass badges */}
+                  <div className="absolute top-3 left-3 z-20 flex flex-wrap items-center gap-2 pr-12 lg:pr-3">
+                    <span className="px-3 py-1 rounded-full text-[11px] font-medium tracking-[0.12em] text-[#f0e8df] bg-black/48 border border-white/15 backdrop-blur-md">
+                      {CATEGORY_LABELS[item.category]}
+                    </span>
+                    {item.isPopular && (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium text-[#f5cca1] bg-[#d49860]/22 border border-[#d49860]/35 backdrop-blur-md">
+                        <Flame className="w-3 h-3" />
+                        <span>Часто берут</span>
+                      </span>
+                    )}
+                  </div>
                 </div>
               </div>
 
               {/* Right configuration panel (Shokoladnitsa-inspired UX) */}
-              <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-7">
+              <div className="flex-1 min-w-0 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-7">
                 <div className="space-y-6">
                   {/* Title, volume/weight, serving hours & full description */}
                   <div className="pr-10">

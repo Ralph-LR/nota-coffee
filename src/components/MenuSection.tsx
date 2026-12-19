@@ -117,7 +117,7 @@ export function MenuSection({ cartItems, onQuickAdd, onSelectItem }: MenuSection
           </div>
         </Reveal>
 
-        {/* Editorial dark glassmorphism typographic cards */}
+        {/* Cinematic dark glassmorphism cards with unified photo grading */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeCategory}
@@ -129,8 +129,6 @@ export function MenuSection({ cartItems, onQuickAdd, onSelectItem }: MenuSection
           >
             {filteredItems.map((item, idx) => {
               const qty = qtyByItemId[item.id] ?? 0;
-              const numLabel = String(idx + 1).padStart(2, '0');
-              const hasPhoto = Boolean(item.photoUrl && item.photoUrl.trim().length > 0);
 
               return (
                 <motion.article
@@ -153,63 +151,57 @@ export function MenuSection({ cartItems, onQuickAdd, onSelectItem }: MenuSection
                 >
                   <span className="liquid-refract-edge" aria-hidden="true" />
 
-                  {/* Subtle translucent editorial background index */}
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none select-none font-display text-[6.5rem] sm:text-[7.2rem] leading-none font-medium text-white/[0.018] absolute -top-3 right-5 tracking-tighter z-0"
-                  >
-                    {numLabel}
-                  </span>
-
-                  {/* Optional photo rendered only if photoUrl is filled in SHOP_CONFIG */}
-                  {hasPhoto && (
-                    <div className="relative z-10 aspect-[16/10] overflow-hidden bg-[#14110e] border-b border-[var(--border-hairline)]">
+                  {/* Top framed photo with inner padding, compact height & rounded glass border */}
+                  <div className="relative z-10 p-3 pb-0">
+                    <div className="relative h-40 w-full rounded-xl border border-white/10 overflow-hidden bg-[#100d0b] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
                       <ResilientImage
-                        src={item.photoUrl!}
+                        src={item.photoUrl || ''}
                         alt={item.photoAlt || item.name}
-                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                         containerClassName="w-full h-full"
-                        fallbackLabel={item.name}
+                        markSize="md"
                       />
-                    </div>
-                  )}
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-[#0d0b09]/55 via-transparent to-[#0d0b09]/18 pointer-events-none"
+                      />
 
-                  <div className="relative z-10 flex-1 flex flex-col p-7 sm:p-8">
-                    {/* Subtle glass tags (popular hit, category, volume, serving hours) */}
-                    <div className="flex flex-wrap items-center gap-2 mb-6">
-                      {item.isPopular && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium text-[#f1c496] bg-[#d49860]/[0.14] border border-[#d49860]/[0.28]">
-                          <Flame className="w-3 h-3" strokeWidth={2} />
-                          <span>Часто берут</span>
+                      {/* Subtle top-left glass tags inside rounded photo */}
+                      <div className="absolute top-2.5 left-2.5 right-2.5 flex flex-wrap items-center gap-1.5 pointer-events-none">
+                        {item.isPopular && (
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium text-[#f1c496] bg-[#120e0b]/78 border border-[#d49860]/35 backdrop-blur-md">
+                            <Flame className="w-3 h-3" strokeWidth={2} />
+                            <span>Часто берут</span>
+                          </span>
+                        )}
+                        <span className="px-2.5 py-1 rounded-full text-[11px] font-medium text-[#e5dbd0] bg-[#120e0b]/70 border border-white/[0.12] backdrop-blur-md">
+                          {CATEGORY_LABELS[item.category]}
                         </span>
-                      )}
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-medium text-[#d4c8ba] bg-white/[0.05] border border-white/[0.09]">
-                        {CATEGORY_LABELS[item.category]}
-                      </span>
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-medium text-[#b9ada0] bg-white/[0.04] border border-white/[0.08] tabular-nums">
-                        {item.volume}
-                      </span>
+                        <span className="px-2.5 py-1 rounded-full text-[11px] font-medium text-[#c9bdb0] bg-[#120e0b]/70 border border-white/[0.1] backdrop-blur-md tabular-nums">
+                          {item.volume}
+                        </span>
+                      </div>
                     </div>
+                  </div>
 
-                    {/* Refined title sizing so names stay on 1–2 lines + crisp price */}
+                  {/* Card body seamlessly balanced below photo frame */}
+                  <div className="relative z-10 flex-1 flex flex-col px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
                     <div className="flex items-start justify-between gap-4">
-                      <h3 className="font-display text-xl sm:text-[1.28rem] font-medium text-[#f7f3ee] leading-[1.24] tracking-[-0.01em] text-balance group-hover:text-white transition-colors">
+                      <h3 className="font-display text-xl sm:text-[1.26rem] font-medium text-[#f7f3ee] leading-[1.24] tracking-[-0.01em] text-balance group-hover:text-white transition-colors">
                         {item.name}
                       </h3>
-                      <span className="font-display text-xl sm:text-[1.32rem] font-medium text-[#f5f1ec] tabular-nums whitespace-nowrap shrink-0">
+                      <span className="font-display text-xl sm:text-[1.3rem] font-medium text-[#f5f1ec] tabular-nums whitespace-nowrap shrink-0">
                         {formatPrice(item.price)}
                       </span>
                     </div>
 
-                    {/* Airy single-line short description */}
-                    <p className="mt-3.5 text-sm text-[var(--text-secondary)] leading-relaxed line-clamp-1">
+                    <p className="mt-2.5 text-sm text-[var(--text-secondary)] leading-relaxed line-clamp-1">
                       {item.shortDescription || item.description}
                     </p>
 
-                    {/* Serving hours note for breakfasts (or subtle flavor note) */}
                     <div className="mt-3 flex-1">
                       {item.servingHours ? (
-                        <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#d49860]/95 tabular-nums">
+                        <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#d49860] tabular-nums">
                           <Clock className="w-3 h-3 shrink-0" />
                           <span>{item.servingHours}</span>
                         </span>
@@ -218,7 +210,7 @@ export function MenuSection({ cartItems, onQuickAdd, onSelectItem }: MenuSection
                       ) : null}
                     </div>
 
-                    <div className="mt-7 pt-5 border-t border-[var(--border-hairline)] flex items-center justify-between gap-3">
+                    <div className="mt-6 pt-4 border-t border-[var(--border-hairline)] flex items-center justify-between gap-3">
                       <span className="text-xs text-[var(--text-muted)] tabular-nums group-hover:text-[#bfb3a6] transition-colors">
                         {qty > 0 ? `В заказе: ${qty} шт.` : 'Состав · КБЖУ'}
                       </span>
@@ -229,7 +221,7 @@ export function MenuSection({ cartItems, onQuickAdd, onSelectItem }: MenuSection
                           e.stopPropagation();
                           onQuickAdd(item);
                         }}
-                        className={`shimmer-btn inline-flex items-center gap-2 min-h-[42px] px-5 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap shrink-0 ${
+                        className={`shimmer-btn inline-flex items-center gap-2 min-h-[40px] px-4.5 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap shrink-0 ${
                           qty > 0
                             ? 'shimmer-btn-dark liquid-btn-primary'
                             : 'liquid-glass-btn text-[#f5f1ec] hover:text-white'

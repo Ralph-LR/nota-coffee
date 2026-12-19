@@ -7,7 +7,12 @@ import { LiveStatusBadge } from './LiveStatusBadge';
 
 const APPLE_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-export function HeroSection() {
+interface HeroSectionProps {
+  isShopOpen: boolean;
+  shopStatusLabel: string;
+}
+
+export function HeroSection({ isShopOpen, shopStatusLabel }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const pointerX = useMotionValue(50);
   const pointerY = useMotionValue(40);
@@ -28,7 +33,7 @@ export function HeroSection() {
       id="top"
       ref={sectionRef}
       onPointerMove={handlePointerMove}
-      className="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-transparent"
+      className="relative min-h-[100svh] flex flex-col justify-center overflow-hidden bg-transparent"
     >
       {/* Pure dark canvas with subtle warm radial light reacting to cursor */}
       <motion.div
@@ -40,17 +45,9 @@ export function HeroSection() {
         aria-hidden="true"
         className="absolute inset-x-0 top-0 h-[42vh] pointer-events-none bg-gradient-to-b from-[#17120e]/45 to-transparent"
       />
-      {/* Ultra-fine architectural horizon hairlines */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/12 to-transparent pointer-events-none"
-      />
-
-      {/* Top spacer for floating header */}
-      <div className="h-24 md:h-28 shrink-0" aria-hidden="true" />
 
       {/* Centered architectural hero focal stack */}
-      <div className="relative z-10 w-full max-w-5xl mx-auto px-5 sm:px-8 py-10 md:py-16 text-center flex flex-col items-center">
+      <div className="relative z-10 w-full max-w-5xl mx-auto px-5 sm:px-8 pt-24 pb-16 text-center flex flex-col items-center">
         <motion.div
           initial={{ opacity: 0, scale: 0.92, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -69,7 +66,9 @@ export function HeroSection() {
           <p className="text-[11px] sm:text-xs font-medium tracking-[0.22em] text-[#bfb3a6] tabular-nums">
             {SHOP_CONFIG.brand.heroKicker}
           </p>
-          <LiveStatusBadge />
+          <div className="lg:hidden">
+            <LiveStatusBadge isOpen={isShopOpen} label={shopStatusLabel} />
+          </div>
         </motion.div>
 
         <motion.h1
@@ -116,27 +115,6 @@ export function HeroSection() {
           </a>
         </motion.div>
       </div>
-
-      {/* Bottom 3-fact architectural divider line driven by SHOP_CONFIG */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.9, delay: 0.48, ease: APPLE_EASE }}
-        className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 pb-8 md:pb-10"
-      >
-        <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-[#9c9084] tabular-nums">
-          {SHOP_CONFIG.brand.heroFacts.map((fact, idx) => (
-            <div key={fact} className="contents">
-              {idx > 0 && (
-                <span className="hidden sm:inline opacity-35" aria-hidden="true">
-                  ·
-                </span>
-              )}
-              <span>{fact}</span>
-            </div>
-          ))}
-        </div>
-      </motion.div>
     </section>
   );
 }

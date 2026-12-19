@@ -64,7 +64,7 @@ export interface MenuItem {
   isPopular?: boolean;
   /** Время подачи (например, для завтраков: «Подаём с 08:00 до 12:00») */
   servingHours?: string;
-  /** Опциональная ссылка на реальное фото товара. Если пусто — типографический стиль. */
+  /** Опциональная ссылка на реальное фото товара (например: '/images/cappuccino.jpg'). Если пусто — стеклянная заглушка с логотипом. */
   photoUrl?: string;
   photoAlt?: string;
   /** Опциональная ссылка на 3D-модель (.glb) для детальной карточки товара. */
@@ -132,6 +132,8 @@ export interface ShopConfig {
     hoursNote: string;
     openHour: number;
     closeHour: number;
+    breakfastStartHour: number;
+    breakfastEndHour: number;
     timezone: string;
     yandexMapsUrl: string;
     yandexRouteUrl: string;
@@ -161,7 +163,7 @@ export interface ShopConfig {
     story: string;
     facts: FactItem[];
   };
-  gallery: GalleryItem[];
+  interior: GalleryItem[];
   promoAndApp: {
     badgeText: string;
     title: string;
@@ -227,6 +229,8 @@ export const SHOP_CONFIG: ShopConfig = {
     hoursNote: 'Выпечка к открытию, завтраки с 08:00 до 12:00',
     openHour: 8,
     closeHour: 22,
+    breakfastStartHour: 8,
+    breakfastEndHour: 12,
     timezone: 'Europe/Moscow',
     yandexMapsUrl: 'https://yandex.ru/maps/?text=Москва,+улица+Покровка,+17с1',
     yandexRouteUrl: 'https://yandex.ru/maps/?rtext=~55.7582,37.6438&rtt=mt',
@@ -304,7 +308,7 @@ export const SHOP_CONFIG: ShopConfig = {
       isDrink: true,
       isPopular: true,
       flavorProfile: 'Шоколад и фундук',
-      photoUrl: '',
+      photoUrl: '/images/cappuccino.jpg',
       modelUrl: '',
       nutritionPer100g: { kcal: 53, protein: 2.5, fat: 2.6, carbs: 4.6 },
     },
@@ -323,7 +327,7 @@ export const SHOP_CONFIG: ShopConfig = {
       allowMilk: false,
       allowSyrup: false,
       flavorProfile: 'Смородина и бергамот',
-      photoUrl: '',
+      photoUrl: '/images/v60.jpg',
       modelUrl: '',
       nutritionPer100g: { kcal: 3, protein: 0.1, fat: 0.0, carbs: 0.5 },
     },
@@ -339,7 +343,7 @@ export const SHOP_CONFIG: ShopConfig = {
       price: 330,
       isDrink: true,
       flavorProfile: 'Плотное тело',
-      photoUrl: '',
+      photoUrl: '/images/flat-white.jpg',
       modelUrl: '',
       nutritionPer100g: { kcal: 59, protein: 2.9, fat: 3.0, carbs: 4.8 },
       volumes: [
@@ -360,7 +364,7 @@ export const SHOP_CONFIG: ShopConfig = {
       price: 410,
       isDrink: true,
       flavorProfile: 'Японский чай',
-      photoUrl: '',
+      photoUrl: '/images/matcha.jpg',
       modelUrl: '',
       nutritionPer100g: { kcal: 56, protein: 3.1, fat: 2.5, carbs: 5.2 },
     },
@@ -379,7 +383,7 @@ export const SHOP_CONFIG: ShopConfig = {
       isDrink: true,
       isPopular: true,
       flavorProfile: 'Красный апельсин',
-      photoUrl: '',
+      photoUrl: '/images/citrus-raf.jpg',
       modelUrl: '',
       nutritionPer100g: { kcal: 81, protein: 1.6, fat: 4.8, carbs: 7.5 },
     },
@@ -395,7 +399,7 @@ export const SHOP_CONFIG: ShopConfig = {
       price: 430,
       isDrink: true,
       flavorProfile: 'Солёная карамель',
-      photoUrl: '',
+      photoUrl: '/images/maple-latte.jpg',
       modelUrl: '',
       nutritionPer100g: { kcal: 68, protein: 2.4, fat: 2.6, carbs: 8.8 },
     },
@@ -412,7 +416,7 @@ export const SHOP_CONFIG: ShopConfig = {
       isDrink: true,
       allowMilk: false,
       flavorProfile: 'Цитрус и шалфей',
-      photoUrl: '',
+      photoUrl: '/images/espresso-tonic.jpg',
       modelUrl: '',
       nutritionPer100g: { kcal: 32, protein: 0.2, fat: 0.0, carbs: 7.7 },
     },
@@ -432,7 +436,7 @@ export const SHOP_CONFIG: ShopConfig = {
       isPopular: true,
       allowMilk: false,
       flavorProfile: 'Лимитированный выпуск',
-      photoUrl: '',
+      photoUrl: '/images/warm-bumble.jpg',
       modelUrl: '',
       nutritionPer100g: { kcal: 48, protein: 0.5, fat: 0.1, carbs: 11.4 },
     },
@@ -450,7 +454,7 @@ export const SHOP_CONFIG: ShopConfig = {
       allowMilk: false,
       allowSyrup: false,
       flavorProfile: 'Согревающий сбор',
-      photoUrl: '',
+      photoUrl: '/images/sea-buckthorn-tea.jpg',
       modelUrl: '',
       nutritionPer100g: { kcal: 44, protein: 0.3, fat: 0.8, carbs: 8.9 },
     },
@@ -470,7 +474,7 @@ export const SHOP_CONFIG: ShopConfig = {
       isPopular: true,
       servingHours: 'Подаём с 08:00 до 12:00',
       flavorProfile: 'Спелый авокадо хасс',
-      photoUrl: '',
+      photoUrl: '/images/avocado-tartine.jpg',
       modelUrl: '',
       nutritionPer100g: { kcal: 172, protein: 6.1, fat: 11.2, carbs: 11.8 },
       volumes: [
@@ -491,7 +495,7 @@ export const SHOP_CONFIG: ShopConfig = {
       isDrink: false,
       servingHours: 'Подаём с 08:00 до 12:00',
       flavorProfile: 'Фермерский творог',
-      photoUrl: '',
+      photoUrl: '/images/syrniki.jpg',
       modelUrl: '',
       nutritionPer100g: { kcal: 214, protein: 11.8, fat: 10.4, carbs: 18.2 },
       volumes: [
@@ -513,7 +517,7 @@ export const SHOP_CONFIG: ShopConfig = {
       price: 260,
       isDrink: false,
       flavorProfile: 'Из печи с 07:30',
-      photoUrl: '',
+      photoUrl: '/images/croissant.jpg',
       modelUrl: '',
       nutritionPer100g: { kcal: 366, protein: 7.3, fat: 20.4, carbs: 38.1 },
       volumes: [
@@ -534,7 +538,7 @@ export const SHOP_CONFIG: ShopConfig = {
       isDrink: false,
       isPopular: true,
       flavorProfile: 'Мадагаскарская ваниль',
-      photoUrl: '',
+      photoUrl: '/images/basque-cheesecake.jpg',
       modelUrl: '',
       nutritionPer100g: { kcal: 276, protein: 5.6, fat: 18.9, carbs: 20.6 },
       volumes: [
@@ -573,14 +577,14 @@ export const SHOP_CONFIG: ShopConfig = {
     ],
   },
 
-  gallery: [
+  interior: [
     {
       id: 'main-hall',
       index: '01',
       title: 'Основной зал',
       caption: 'Спокойный свет, удобные посадочные места, Wi-Fi и розетки у столов.',
       meta: ['Wi-Fi', 'Розетки у столов', 'Арочные окна'],
-      photoUrl: '',
+      photoUrl: '/images/hall.jpg',
       alt: 'Главный зал кофейни НОТА',
     },
     {
@@ -589,7 +593,7 @@ export const SHOP_CONFIG: ShopConfig = {
       title: 'Брю-бар',
       caption: 'Альтернативное заваривание вручную (V60, аэропресс, батч-брю).',
       meta: ['V60', 'Аэропресс', 'Батч-брю'],
-      photoUrl: '',
+      photoUrl: '/images/brew-bar.jpg',
       alt: 'Брю-бар кофейни НОТА',
     },
     {
@@ -598,7 +602,7 @@ export const SHOP_CONFIG: ShopConfig = {
       title: 'Навынос и предзаказ',
       caption: 'Готовим напиток к вашему приходу за 10 минут без очереди.',
       meta: ['Готовность 10 мин', 'Без очереди', 'Онлайн-оплата'],
-      photoUrl: '',
+      photoUrl: '/images/takeaway.jpg',
       alt: 'Выдача заказов навынос в кофейне НОТА',
     },
   ],

@@ -1,11 +1,14 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import Lenis from 'lenis';
 
 /**
- * Инерционный плавный скролл (Lenis) с перехватом якорных ссылок
- * и автоматической паузой, когда открыто модальное окно.
+ * Инерционный плавный скролл (Lenis) с перехватом якорных ссылок.
+ * Экземпляр создаётся один раз и корректно останавливается/запускается
+ * при открытии и закрытии модальных окон, не ломая внутренний скролл колёсиком.
  */
 export function useLenisScroll(paused: boolean) {
+  const lenisRef = useRef<Lenis | null>(null);
+
   useEffect(() => {
     const prefersReduced =
       typeof window !== 'undefined' &&
@@ -17,11 +20,13 @@ export function useLenisScroll(paused: boolean) {
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       touchMultiplier: 1.4,
+      prevent: (node) => {
+        if (!(node instanceof Element)) return false;
+        return Boolean(node.closest('[data-lenis-prevent]'));
+      },
     });
 
-    if (paused) {
-      lenis.stop();
-    }
+    lenisRef.current = lenis;
 
     let rafId = 0;
     const raf = (time: number) => {
@@ -48,6 +53,20 @@ export function useLenisScroll(paused: boolean) {
       document.removeEventListener('click', onAnchorClick);
       window.cancelAnimationFrame(rafId);
       lenis.destroy();
+      lenisRef.current = null;
     };
+  }, []);
+
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (paused) {
+      lenis?.stop();
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      lenis?.start();
+    }
   }, [paused]);
 }

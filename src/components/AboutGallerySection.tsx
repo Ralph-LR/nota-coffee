@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { animate, useInView } from 'framer-motion';
+import { animate, motion, useInView } from 'framer-motion';
 import { SHOP_CONFIG, type GalleryItem } from '../shopConfig';
 import { ResilientImage } from './ResilientImage';
 import { Reveal } from './Reveal';
@@ -98,7 +98,11 @@ function SpaceBentoCard({
   const hasPhoto = Boolean(item.photoUrl && item.photoUrl.trim().length > 0);
 
   return (
-    <article
+    <motion.article
+      initial={{ opacity: 0, y: 26 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.14 }}
+      transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
       className={`group relative h-full flex flex-col justify-between rounded-[2rem] overflow-hidden liquid-glass surface-transition hover:-translate-y-1 ${
         featured ? 'min-h-[320px] lg:min-h-[480px]' : 'min-h-[228px]'
       }`}
@@ -113,11 +117,11 @@ function SpaceBentoCard({
             alt={item.alt || item.title}
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
             containerClassName="absolute inset-0 w-full h-full"
-            fallbackLabel={item.title}
+            markSize={featured ? 'lg' : 'md'}
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#090909]/92 via-[#090909]/48 to-[#090909]/12 pointer-events-none"
+            className="absolute inset-0 bg-gradient-to-t from-[#090909]/92 via-[#090909]/48 to-[#090909]/14 pointer-events-none"
           />
         </>
       ) : (
@@ -198,12 +202,12 @@ function SpaceBentoCard({
           </div>
         )}
       </div>
-    </article>
+    </motion.article>
   );
 }
 
 export function AboutGallerySection() {
-  const [primarySpace, secondSpace, thirdSpace] = SHOP_CONFIG.gallery;
+  const [primarySpace, secondSpace, thirdSpace] = SHOP_CONFIG.interior;
 
   return (
     <section

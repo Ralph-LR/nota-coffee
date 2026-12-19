@@ -1,5 +1,6 @@
 import { ArrowUpRight, Phone } from 'lucide-react';
 import { SHOP_CONFIG, type LegalDocId } from '../shopConfig';
+import { BrandMark } from './BrandMark';
 import { InteractiveMap } from './InteractiveMap';
 import { Reveal } from './Reveal';
 
@@ -160,9 +161,12 @@ export function ContactsSection({ onOpenLegal }: ContactsSectionProps) {
             <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-5">
               <a
                 href="#top"
-                className="font-display text-2xl tracking-[0.2em] font-semibold text-[#f6f2ed] whitespace-nowrap"
+                className="inline-flex items-center gap-2.5 font-display text-2xl tracking-[0.2em] font-semibold text-[#f6f2ed] whitespace-nowrap"
               >
-                {SHOP_CONFIG.brand.name}
+                <span className="w-8 h-8 rounded-xl bg-white/[0.06] border border-white/[0.12] flex items-center justify-center shrink-0">
+                  <BrandMark className="w-5 h-5" strokeWidth={2.4} />
+                </span>
+                <span>{SHOP_CONFIG.brand.name}</span>
               </a>
               <span className="text-xs sm:text-sm text-[var(--text-muted)]">
                 {SHOP_CONFIG.location.city}, {SHOP_CONFIG.location.streetAddress}
@@ -221,18 +225,24 @@ export function ContactsSection({ onOpenLegal }: ContactsSectionProps) {
         {/* Giant VesperX / SpaceX full-width minimalist wordmark */}
         <div
           aria-hidden="true"
-          className="relative w-full overflow-hidden select-none pt-4 pb-2 sm:pt-8 sm:pb-0 flex justify-center"
+          className="relative w-full overflow-hidden select-none pt-4 pb-6 sm:pt-8 sm:pb-8 flex flex-col items-center"
         >
           <span
             className="font-sans font-semibold tracking-[-0.045em] leading-[0.82] whitespace-nowrap text-center bg-clip-text text-transparent block"
             style={{
               fontSize: 'clamp(3.1rem, 13.8vw, 14.5rem)',
               backgroundImage:
-                'linear-gradient(180deg, rgba(246, 242, 237, 0.16) 0%, rgba(246, 242, 237, 0.06) 58%, rgba(246, 242, 237, 0.01) 100%)',
+                'linear-gradient(180deg, rgba(246, 242, 237, 0.17) 0%, rgba(246, 242, 237, 0.06) 58%, rgba(246, 242, 237, 0.01) 100%)',
             }}
           >
             {SHOP_CONFIG.brand.footerWordmark}
           </span>
+
+          {/* Thin shimmering ambient light line under NOTA COFFEE */}
+          <div className="relative mt-5 sm:mt-7 w-full max-w-5xl h-px bg-white/[0.06] overflow-hidden">
+            <div className="footer-light-beam absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-[#e2a973]/90 to-transparent" />
+          </div>
+          <div className="mt-[-1px] w-full max-w-2xl h-6 bg-[radial-gradient(ellipse_at_center,rgba(212,152,96,0.18)_0%,transparent_72%)] pointer-events-none" />
         </div>
       </footer>
     </>

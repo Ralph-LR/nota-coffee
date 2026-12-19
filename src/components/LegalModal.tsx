@@ -18,10 +18,8 @@ export function LegalModal({ docId, onClose }: LegalModalProps) {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
-    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = '';
       window.removeEventListener('keydown', onKey);
     };
   }, [doc, onClose]);
@@ -40,14 +38,16 @@ export function LegalModal({ docId, onClose }: LegalModalProps) {
           onClick={(e) => {
             if (e.target === e.currentTarget) onClose();
           }}
-          className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6 bg-black/72 backdrop-blur-md"
+          data-lenis-prevent
+          className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6 bg-black/72 backdrop-blur-md overscroll-contain"
         >
           <motion.div
             initial={{ opacity: 0, y: 20, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 14, scale: 0.97 }}
             transition={{ duration: 0.32, ease: APPLE_EASE }}
-            className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl liquid-glass"
+            data-lenis-prevent
+            className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto overscroll-contain rounded-3xl liquid-glass"
           >
             <div className="sticky top-0 z-20 flex items-start justify-between gap-4 px-6 sm:px-8 py-6 border-b border-[var(--border-hairline)] backdrop-blur-2xl bg-[#120f0d]/80">
               <div>

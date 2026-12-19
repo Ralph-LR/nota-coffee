@@ -132,10 +132,8 @@ export function BookingModal({
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
-    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = '';
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [isOpen, onClose]);
@@ -255,7 +253,8 @@ export function BookingModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.24 }}
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-black/74 backdrop-blur-md"
+          data-lenis-prevent
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-black/74 backdrop-blur-md overscroll-contain"
           role="dialog"
           aria-modal="true"
           aria-label="Бронирование столика и мобильный заказ"
@@ -268,7 +267,8 @@ export function BookingModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.97 }}
             transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-            className="relative w-full sm:max-w-xl max-h-[92svh] overflow-y-auto rounded-t-[2rem] sm:rounded-3xl liquid-glass"
+            data-lenis-prevent
+            className="relative w-full sm:max-w-xl max-h-[92svh] overflow-y-auto overscroll-contain rounded-t-[2rem] sm:rounded-3xl liquid-glass"
           >
             {/* Header */}
             <div className="sticky top-0 z-20 flex items-center justify-between gap-4 px-6 sm:px-7 py-5 border-b border-[var(--border-hairline)] backdrop-blur-2xl bg-[#120f0d]/85">
