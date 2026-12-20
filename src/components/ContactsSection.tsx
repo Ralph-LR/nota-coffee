@@ -7,9 +7,10 @@ import { Reveal } from './Reveal';
 
 interface ContactsSectionProps {
   onOpenLegal: (docId: LegalDocId) => void;
+  onOpenOrdersPanel: () => void;
 }
 
-export function ContactsSection({ onOpenLegal }: ContactsSectionProps) {
+export function ContactsSection({ onOpenLegal, onOpenOrdersPanel }: ContactsSectionProps) {
   const [copied, setCopied] = useState(false);
   const copyTimerRef = useRef<number | null>(null);
 
@@ -275,6 +276,13 @@ export function ContactsSection({ onOpenLegal }: ContactsSectionProps) {
                 className="hover:text-[#f5f1ec] surface-transition cursor-pointer text-left underline decoration-white/15 underline-offset-4 hover:decoration-white/50"
               >
                 Согласие на обработку ПДн
+              </button>
+              <button
+                type="button"
+                onClick={onOpenOrdersPanel}
+                className="hover:text-[#e6c89d] surface-transition cursor-pointer text-left text-[#9e9286] underline decoration-white/15 underline-offset-4 hover:decoration-[#d49860]/50"
+              >
+                Панель заказов
               </button>
             </div>
 

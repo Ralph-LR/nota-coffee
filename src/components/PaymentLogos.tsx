@@ -175,3 +175,111 @@ export function CardSchemeLogos() {
     </div>
   );
 }
+
+/** Единые геометрические монохромные/сдержанные 24x24 SVG-логотипы банков для СБП */
+export function SberBankIcon({ className = 'w-6 h-6 shrink-0' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="24"
+      height="24"
+      fill="none"
+      preserveAspectRatio="xMidYMid meet"
+      aria-hidden="true"
+      className={className}
+    >
+      <circle cx="12" cy="12" r="9.5" stroke="#21A038" strokeOpacity="0.92" strokeWidth="1.9" />
+      <path
+        d="m8.1 12.1 2.7 2.4 5.6-5.2"
+        stroke="#21A038"
+        strokeOpacity="0.95"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function TBankIcon({ className = 'w-6 h-6 shrink-0' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="24"
+      height="24"
+      fill="none"
+      preserveAspectRatio="xMidYMid meet"
+      aria-hidden="true"
+      className={className}
+    >
+      <path
+        d="M5 4.5h14v7.7c0 3.7-2.6 6.8-7 8.3-4.4-1.5-7-4.6-7-8.3V4.5Z"
+        stroke="#E4C14F"
+        strokeOpacity="0.95"
+        strokeWidth="1.7"
+        strokeLinejoin="round"
+        fill="#E4C14F"
+        fillOpacity="0.14"
+      />
+      <path
+        d="M8.5 8.5h7M12 8.5v7.2"
+        stroke="#F4EFE6"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function AlfaBankIcon({ className = 'w-6 h-6 shrink-0' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="24"
+      height="24"
+      fill="none"
+      preserveAspectRatio="xMidYMid meet"
+      aria-hidden="true"
+      className={className}
+    >
+      <path
+        d="M12 4.2 6.8 16h2.3l1.1-2.6h3.6l1.1 2.6h2.3L12 4.2Zm-1.1 7.2L12 8.7l1.1 2.7h-2.2Z"
+        fill="#EF3124"
+        fillOpacity="0.95"
+      />
+      <rect x="6" y="18.2" width="12" height="2" rx="1" fill="#EF3124" fillOpacity="0.9" />
+    </svg>
+  );
+}
+
+export function VtbBankIcon({ className = 'w-6 h-6 shrink-0' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="24"
+      height="24"
+      fill="none"
+      preserveAspectRatio="xMidYMid meet"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M5.6 7h14l-.9 2.5h-14L5.6 7Z" fill="#4B8BFF" fillOpacity="0.95" />
+      <path d="M4.8 10.8h14l-.9 2.5h-14l.9-2.5Z" fill="#4B8BFF" fillOpacity="0.78" />
+      <path d="M4 14.6h14l-.9 2.5H3.1L4 14.6Z" fill="#4B8BFF" fillOpacity="0.62" />
+    </svg>
+  );
+}
+
+export function BankIcon({
+  bankId,
+  className = 'w-6 h-6 shrink-0',
+}: {
+  bankId: 'sber' | 'tbank' | 'alfa' | 'vtb';
+  className?: string;
+}) {
+  if (bankId === 'sber') return <SberBankIcon className={className} />;
+  if (bankId === 'tbank') return <TBankIcon className={className} />;
+  if (bankId === 'alfa') return <AlfaBankIcon className={className} />;
+  return <VtbBankIcon className={className} />;
+}
+

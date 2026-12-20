@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import { SHOP_CONFIG, type CartItem, type LegalDocId, type MenuItem } from '../shopConfig';
+import type { PendingOrderDraft } from '../types/orders';
 import { CardSchemeLogos, SberPayLogo, SbpLogo } from './PaymentLogos';
 
 export type ModalTab = 'booking' | 'preorder';
@@ -24,7 +25,8 @@ interface BookingModalProps {
   cartItems: CartItem[];
   onUpdateItemQty: (key: string, delta: number) => void;
   onQuickAddItem: (item: MenuItem) => void;
-  onClearCart: () => void;
+  nextOrderNumber: string;
+  onInitiatePayment: (draft: PendingOrderDraft) => void;
   initialPromoCode?: string;
   onOpenLegal: (docId: LegalDocId) => void;
   onNotify: (message: string, kind?: 'success' | 'info') => void;
@@ -89,7 +91,8 @@ export function BookingModal({
   cartItems,
   onUpdateItemQty,
   onQuickAddItem,
-  onClearCart,
+  nextOrderNumber,
+  onInitiatePayment,
   initialPromoCode = '',
   onOpenLegal,
   onNotify,
@@ -223,20 +226,30 @@ export function BookingModal({
     const pickupLabel =
       PICKUP_OPTIONS.find((p) => p.id === pickupMethod)?.label +
       (pickupMethod === 'table' && tableNumber.trim() ? ` №${tableNumber.trim()}` : '');
-    const paymentLabel = PAYMENT_OPTIONS.find((p) => p.id === paymentMethod)?.label;
+    const shortPaymentLabel =
+      paymentMethod === 'sbp' ? 'СБП' : paymentMethod === 'sberpay' ? 'СберPay' : 'Карта';
 
-    const code = `N-${Math.floor(100 + Math.random() * 900)}`;
-    setConfirmation({
-      type: 'preorder',
-      code,
-      summary: `Готовность ${readyIn} · ${totalCount} поз.`,
-      pickupLabel,
-      paymentLabel,
-      receiptEmail: receiptEmail.trim() || undefined,
+    const draft: PendingOrderDraft = {
+      number: nextOrderNumber,
+      items: cartItems.map((entry) => ({
+        name: entry.name,
+        details: [entry.volumeLabel, entry.milkLabel, entry.syrupLabel]
+          .filter(Boolean)
+          .join(' · ') || undefined,
+        qty: entry.qty,
+        unitPrice: entry.unitPrice,
+      })),
+      cartItems,
       total,
-    });
-    onClearCart();
-    onNotify(`Заказ ${code} передан бариста`);
+      pickupLabel,
+      readyIn: readyIn || 'через 10 мин',
+      paymentMethod,
+      paymentLabel: shortPaymentLabel,
+      customerName: name.trim(),
+      receiptEmail: receiptEmail.trim() || undefined,
+    };
+
+    onInitiatePayment(draft);
   };
 
   const handleCloseAndReset = () => {
@@ -862,7 +875,7 @@ export function BookingModal({
                       {activeTab === 'booking'
                         ? 'Забронировать столик'
                         : total > 0
-                          ? `Оплатить и заказать · ${formatPrice(total)}`
+                          ? `Оплатить заказ · ${formatPrice(total)}`
                           : 'Оформить заказ'}
                     </span>
                   </button>
