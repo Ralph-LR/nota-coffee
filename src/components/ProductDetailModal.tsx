@@ -332,7 +332,7 @@ export function ProductDetailModal({
                                 exit={{ opacity: 0, y: 4, scale: 0.96 }}
                                 transition={{ duration: 0.18, ease: APPLE_EASE }}
                                 role="tooltip"
-                                className="absolute left-0 sm:left-1/2 sm:-translate-x-1/2 bottom-full mb-3 z-40 w-[264px] rounded-2xl p-4 bg-[#141210]/96 border border-white/[0.16] backdrop-blur-2xl shadow-[0_24px_56px_-12px_rgba(0,0,0,0.92),inset_0_1px_0_rgba(255,255,255,0.18)]"
+                                className="absolute left-0 sm:left-1/2 sm:-translate-x-1/2 bottom-full mb-3 z-40 w-[264px] rounded-2xl p-4 bg-[#141210]/96 border border-white/[0.16] backdrop-blur-sm shadow-[0_24px_56px_-12px_rgba(0,0,0,0.92),inset_0_1px_0_rgba(255,255,255,0.18)]"
                               >
                                 <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-white/[0.09]">
                                   <span className="text-[11px] font-semibold tracking-[0.08em] text-[#f5f1ec] uppercase">

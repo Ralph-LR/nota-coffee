@@ -150,7 +150,7 @@ export function PromoAppSection({ onNotify, onApplyPromoAndOrder }: PromoAppSect
     <section className="relative py-28 md:py-36 scroll-mt-20 border-t border-[var(--border-hairline)] overflow-hidden">
       <div
         aria-hidden="true"
-        className="ambient-orb w-[540px] h-[540px] top-1/2 -translate-y-1/2 right-[-180px] bg-[#c98a52]"
+        className="ambient-orb w-[540px] h-[540px] top-1/2 -translate-y-1/2 right-[-180px]"
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">

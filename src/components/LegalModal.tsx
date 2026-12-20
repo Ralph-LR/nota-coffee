@@ -49,7 +49,7 @@ export function LegalModal({ docId, onClose }: LegalModalProps) {
             data-lenis-prevent
             className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto overscroll-contain rounded-3xl liquid-glass"
           >
-            <div className="sticky top-0 z-20 flex items-start justify-between gap-4 px-6 sm:px-8 py-6 border-b border-[var(--border-hairline)] backdrop-blur-2xl bg-[#120f0d]/80">
+            <div className="sticky top-0 z-20 flex items-start justify-between gap-4 px-6 sm:px-8 py-6 border-b border-[var(--border-hairline)] backdrop-blur-sm bg-[#121212]/95">
               <div>
                 <h2 className="font-display text-2xl sm:text-3xl font-medium text-[#f6f2ed] leading-tight">
                   {doc.title}

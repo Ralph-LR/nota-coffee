@@ -8,10 +8,7 @@ export function ReviewsSection() {
       id="reviews"
       className="relative py-28 md:py-36 scroll-mt-20 border-t border-[var(--border-hairline)] overflow-hidden"
     >
-      <div
-        aria-hidden="true"
-        className="ambient-orb w-[460px] h-[460px] -top-20 -right-32 bg-[#c98a52]"
-      />
+      <div aria-hidden="true" className="ambient-orb w-[460px] h-[460px] -top-20 -right-32" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[var(--border-hairline)]">

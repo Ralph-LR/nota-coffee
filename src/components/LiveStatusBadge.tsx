@@ -11,10 +11,10 @@ interface LiveStatusBadgeProps {
 export function LiveStatusBadge({ isOpen, label }: LiveStatusBadgeProps) {
   return (
     <span
-      className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border backdrop-blur-xl text-[11px] font-medium tabular-nums whitespace-nowrap transition-colors duration-300 ${
+      className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border md:backdrop-blur-sm text-[11px] font-medium tabular-nums whitespace-nowrap transition-colors duration-300 ${
         isOpen
-          ? 'bg-emerald-500/[0.08] border-emerald-400/[0.25] text-[#e7efe9]'
-          : 'bg-white/[0.04] border-white/[0.1] text-[#b8aca0]'
+          ? 'bg-emerald-950/60 border-emerald-400/[0.25] text-[#e7efe9]'
+          : 'bg-[#121212]/90 border-white/[0.1] text-[#b8aca0]'
       }`}
     >
       <span className="relative flex w-2 h-2 shrink-0" aria-hidden="true">

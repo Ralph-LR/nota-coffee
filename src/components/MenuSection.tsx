@@ -50,15 +50,9 @@ export function MenuSection({ cartItems, onQuickAdd, onSelectItem }: MenuSection
       id="menu"
       className="relative py-28 md:py-36 scroll-mt-20 border-t border-[var(--border-hairline)] overflow-hidden"
     >
-      {/* Subtle warm ambient light behind glass cards */}
-      <div
-        aria-hidden="true"
-        className="ambient-orb w-[520px] h-[520px] -top-24 -left-40 bg-[#c98a52]"
-      />
-      <div
-        aria-hidden="true"
-        className="ambient-orb w-[440px] h-[440px] bottom-10 -right-32 bg-[#8d6b4c]"
-      />
+      {/* Subtle warm ambient radial light without GPU blur */}
+      <div aria-hidden="true" className="ambient-orb w-[520px] h-[520px] -top-24 -left-40" />
+      <div aria-hidden="true" className="ambient-orb w-[440px] h-[440px] bottom-10 -right-32" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
         {/* Section header */}
@@ -166,18 +160,18 @@ export function MenuSection({ cartItems, onQuickAdd, onSelectItem }: MenuSection
                         className="absolute inset-0 bg-gradient-to-t from-[#0d0b09]/55 via-transparent to-[#0d0b09]/18 pointer-events-none"
                       />
 
-                      {/* Subtle top-left glass tags inside rounded photo */}
+                      {/* Subtle top-left tags inside rounded photo */}
                       <div className="absolute top-2.5 left-2.5 right-2.5 flex flex-wrap items-center gap-1.5 pointer-events-none">
                         {item.isPopular && (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium text-[#f1c496] bg-[#120e0b]/78 border border-[#d49860]/35 backdrop-blur-md">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium text-[#f1c496] bg-[#121212]/90 md:backdrop-blur-sm border border-[#d49860]/35">
                             <Flame className="w-3 h-3" strokeWidth={2} />
                             <span>Часто берут</span>
                           </span>
                         )}
-                        <span className="px-2.5 py-1 rounded-full text-[11px] font-medium text-[#e5dbd0] bg-[#120e0b]/70 border border-white/[0.12] backdrop-blur-md">
+                        <span className="px-2.5 py-1 rounded-full text-[11px] font-medium text-[#e5dbd0] bg-[#121212]/90 md:backdrop-blur-sm border border-white/[0.12]">
                           {CATEGORY_LABELS[item.category]}
                         </span>
-                        <span className="px-2.5 py-1 rounded-full text-[11px] font-medium text-[#c9bdb0] bg-[#120e0b]/70 border border-white/[0.1] backdrop-blur-md tabular-nums">
+                        <span className="px-2.5 py-1 rounded-full text-[11px] font-medium text-[#c9bdb0] bg-[#121212]/90 md:backdrop-blur-sm border border-white/[0.1] tabular-nums">
                           {item.volume}
                         </span>
                       </div>

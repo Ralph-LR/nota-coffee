@@ -52,7 +52,7 @@ export function InteractiveMap() {
         <button
           type="button"
           onClick={() => setDarkFilter((prev) => !prev)}
-          className="px-3.5 py-2 rounded-full bg-[#0e0c0a]/82 backdrop-blur-xl border border-white/[0.14] text-[11px] font-medium text-[#f5f1ec] hover:border-[#d49860]/60 transition-colors cursor-pointer whitespace-nowrap shadow-[0_10px_28px_-10px_rgba(0,0,0,0.8)]"
+          className="px-3.5 py-2 rounded-full bg-[#0e0c0a]/90 md:backdrop-blur-sm border border-white/[0.14] text-[11px] font-medium text-[#f5f1ec] hover:border-[#d49860]/60 transition-colors cursor-pointer whitespace-nowrap shadow-[0_10px_28px_-10px_rgba(0,0,0,0.8)]"
         >
           {darkFilter ? 'Светлая карта' : 'Тёмная карта'}
         </button>
@@ -62,7 +62,7 @@ export function InteractiveMap() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Открыть «${fullAddress}» в Яндекс Картах`}
-          className="w-9 h-9 rounded-full bg-[#0e0c0a]/82 backdrop-blur-xl border border-white/[0.14] text-[#f5f1ec] hover:border-[#d49860]/60 hover:text-[#e6b384] transition-colors inline-flex items-center justify-center shadow-[0_10px_28px_-10px_rgba(0,0,0,0.8)]"
+          className="w-9 h-9 rounded-full bg-[#0e0c0a]/90 md:backdrop-blur-sm border border-white/[0.14] text-[#f5f1ec] hover:border-[#d49860]/60 hover:text-[#e6b384] transition-colors inline-flex items-center justify-center shadow-[0_10px_28px_-10px_rgba(0,0,0,0.8)]"
         >
           <ArrowUpRight className="w-4 h-4" />
         </a>

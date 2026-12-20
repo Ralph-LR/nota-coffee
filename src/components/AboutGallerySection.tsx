@@ -73,12 +73,25 @@ function AnimatedFactValue({ value, delay = 0 }: { value: string; delay?: number
     return () => controls.stop();
   }, [isInView, value, delay]);
 
+  const renderFormatted = (text: string) => {
+    const wordMatch = text.match(/^(\S+)\s+([а-яёa-z]+)$/i);
+    if (wordMatch) {
+      return (
+        <>
+          <span>{wordMatch[1]}</span>{' '}
+          <i className="italic font-normal tracking-[-0.01em]">{wordMatch[2]}</i>
+        </>
+      );
+    }
+    return text;
+  };
+
   return (
     <div
       ref={ref}
-      className="font-display text-5xl sm:text-[3.25rem] font-medium text-[var(--accent)] leading-none tabular-nums"
+      className="font-display text-4xl sm:text-5xl font-medium leading-[1.04] tracking-[-0.025em] tabular-nums bg-gradient-to-br from-[#e2b687] via-[#c48b6e] to-[#8f5e4f] bg-clip-text text-transparent inline-block"
     >
-      {display}
+      {renderFormatted(display)}
     </div>
   );
 }
@@ -234,23 +247,25 @@ export function AboutGallerySection() {
             </p>
           </Reveal>
 
-          {/* 4 animated count-up facts */}
-          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2">
+          {/* 4 animated count-up facts: editorial serif 2x2 grid */}
+          <div className="lg:col-span-6 grid grid-cols-2 border border-white/10 rounded-3xl bg-[#121212]/70 overflow-hidden">
             {SHOP_CONFIG.about.facts.map((fact, idx) => (
               <Reveal
                 key={fact.label}
                 delayMs={idx * 70}
-                className={`py-8 sm:px-8 border-t border-[var(--border-hairline)] ${
-                  idx % 2 === 1 ? 'sm:border-l' : ''
-                } ${idx >= 2 ? 'sm:border-b' : ''}`}
+                className={`p-5 sm:p-6 md:p-8 flex flex-col justify-between ${
+                  idx % 2 === 1 ? 'border-l border-white/10' : ''
+                } ${idx >= 2 ? 'border-t border-white/10' : ''}`}
               >
                 <AnimatedFactValue value={fact.value} delay={idx * 0.08} />
-                <div className="mt-4 text-sm sm:text-base font-semibold text-[var(--text-primary)]">
-                  {fact.label}
+                <div className="mt-4 sm:mt-5">
+                  <div className="font-sans text-[11px] sm:text-xs font-medium uppercase tracking-[0.12em] text-[#f2ece4] leading-snug">
+                    {fact.label}
+                  </div>
+                  <p className="mt-2 font-sans text-xs sm:text-[13px] text-[#9e9286] leading-relaxed">
+                    {fact.detail}
+                  </p>
                 </div>
-                <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">
-                  {fact.detail}
-                </p>
               </Reveal>
             ))}
           </div>

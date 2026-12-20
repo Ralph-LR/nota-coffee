@@ -271,7 +271,7 @@ export function BookingModal({
             className="relative w-full sm:max-w-xl max-h-[92svh] overflow-y-auto overscroll-contain rounded-t-[2rem] sm:rounded-3xl liquid-glass"
           >
             {/* Header */}
-            <div className="sticky top-0 z-20 flex items-center justify-between gap-4 px-6 sm:px-7 py-5 border-b border-[var(--border-hairline)] backdrop-blur-2xl bg-[#120f0d]/85">
+            <div className="sticky top-0 z-20 flex items-center justify-between gap-4 px-6 sm:px-7 py-5 border-b border-[var(--border-hairline)] backdrop-blur-sm bg-[#121212]/95">
               <div>
                 <h2 className="font-display text-2xl font-medium text-[#f6f2ed] leading-tight">
                   {confirmation

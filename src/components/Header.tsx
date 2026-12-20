@@ -62,7 +62,7 @@ export function Header({ cartCount, isShopOpen, shopStatusLabel, onOpenModal }: 
         className={`pointer-events-auto max-w-6xl mx-auto px-5 sm:px-7 h-15 md:h-[68px] rounded-2xl flex items-center justify-between gap-8 transition-all duration-300 ${
           glassActive
             ? 'liquid-glass-header'
-            : 'bg-white/[0.03] backdrop-blur-xl border border-white/[0.08]'
+            : 'bg-[#0A0A0A]/92 backdrop-blur-sm border border-white/[0.09]'
         }`}
       >
         {/* Zone 1: Geometric brand emblem + wordmark + live status dot */}
