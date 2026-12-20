@@ -98,6 +98,14 @@ export interface FactItem {
   detail: string;
 }
 
+export interface ReviewItem {
+  id: string;
+  author: string;
+  date: string;
+  rating: number;
+  text: string;
+}
+
 export interface LegalDocument {
   id: LegalDocId;
   title: string;
@@ -164,6 +172,7 @@ export interface ShopConfig {
     facts: FactItem[];
   };
   interior: GalleryItem[];
+  reviews: ReviewItem[];
   promoAndApp: {
     badgeText: string;
     title: string;
@@ -251,7 +260,7 @@ export const SHOP_CONFIG: ShopConfig = {
   navigation: [
     { label: 'Меню', href: '#menu' },
     { label: 'О нас', href: '#about' },
-    { label: 'Галерея', href: '#gallery' },
+    { label: 'Отзывы', href: '#reviews' },
     { label: 'Контакты', href: '#contacts' },
   ],
 
@@ -604,6 +613,30 @@ export const SHOP_CONFIG: ShopConfig = {
       meta: ['Готовность 10 мин', 'Без очереди', 'Онлайн-оплата'],
       photoUrl: '/images/takeaway.jpg',
       alt: 'Выдача заказов навынос в кофейне НОТА',
+    },
+  ],
+
+  reviews: [
+    {
+      id: 'anna-k',
+      author: 'Анна К.',
+      date: '14 декабря 2026',
+      rating: 5,
+      text: 'Лучший фильтр в районе. Спокойная музыка, много света и очень аккуратная подача. Захожу сюда каждое утро перед работой.',
+    },
+    {
+      id: 'dmitry-s',
+      author: 'Дмитрий С.',
+      date: '9 декабря 2026',
+      rating: 5,
+      text: 'Наконец-то место, где не пережаривают зерно и делают нормальный флэт уайт. Круассан утром реально хрустящий.',
+    },
+    {
+      id: 'maria-v',
+      author: 'Мария В.',
+      date: '3 декабря 2026',
+      rating: 5,
+      text: 'Удобно брать навынос: предзаказ работает без лишней суеты, к приходу стакан уже ждёт на стойке.',
     },
   ],
 

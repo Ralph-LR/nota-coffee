@@ -16,6 +16,7 @@ import { LiquidGlassDefs } from './components/LiquidGlassDefs';
 import { MenuSection } from './components/MenuSection';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { PromoAppSection } from './components/PromoAppSection';
+import { ReviewsSection } from './components/ReviewsSection';
 import { Toast, type ToastState } from './components/Toast';
 import { useLenisScroll } from './hooks/useLenisScroll';
 import { useMoscowSchedule } from './hooks/useMoscowSchedule';
@@ -183,6 +184,7 @@ export default function App() {
             onNotify={showToast}
             onApplyPromoAndOrder={handleApplyPromoAndOrder}
           />
+          <ReviewsSection />
           <ContactsSection onOpenLegal={setLegalDoc} />
         </main>
 

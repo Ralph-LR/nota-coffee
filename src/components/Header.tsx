@@ -15,15 +15,45 @@ interface HeaderProps {
 export function Header({ cartCount, isShopOpen, shopStatusLabel, onOpenModal }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState<string>(SHOP_CONFIG.navigation[0]?.href ?? '');
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const updateOnScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 36);
+
+      const viewportHeight = window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+      if (y + viewportHeight >= docHeight - 60) {
+        const last = SHOP_CONFIG.navigation[SHOP_CONFIG.navigation.length - 1];
+        if (last) setActiveHref(last.href);
+        return;
+      }
+
+      const probeY = y + 180;
+      let current = '';
+      for (const item of SHOP_CONFIG.navigation) {
+        const el = document.querySelector(item.href);
+        if (el instanceof HTMLElement && el.getBoundingClientRect().top + y <= probeY) {
+          current = item.href;
+        }
+      }
+      setActiveHref(current);
+    };
+
+    updateOnScroll();
+    window.addEventListener('scroll', updateOnScroll, { passive: true });
+    window.addEventListener('resize', updateOnScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateOnScroll);
+      window.removeEventListener('resize', updateOnScroll);
+    };
   }, []);
 
-  const handleLinkClick = () => setMobileOpen(false);
+  const handleLinkClick = (href: string) => {
+    setActiveHref(href);
+    setMobileOpen(false);
+  };
   const glassActive = scrolled || mobileOpen;
 
   return (
@@ -39,6 +69,7 @@ export function Header({ cartCount, isShopOpen, shopStatusLabel, onOpenModal }: 
         <div className="flex items-center gap-3.5 min-w-0 shrink-0">
           <a
             href="#top"
+            onClick={() => setActiveHref('')}
             className="inline-flex items-center gap-2.5 font-display text-xl sm:text-2xl tracking-[0.2em] font-semibold text-[#f6f2ed] whitespace-nowrap shrink-0"
           >
             <span className="w-8 h-8 rounded-xl bg-white/[0.06] border border-white/[0.12] flex items-center justify-center shrink-0">
@@ -51,20 +82,34 @@ export function Header({ cartCount, isShopOpen, shopStatusLabel, onOpenModal }: 
           </div>
         </div>
 
-        {/* Zone 2: Concise single-line navigation links */}
+        {/* Zone 2: Concise single-line navigation links with active scroll highlight */}
         <nav
           aria-label="Основная навигация"
           className="hidden md:flex items-center gap-8 text-sm font-medium text-[#b8ada1]"
         >
-          {SHOP_CONFIG.navigation.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="relative py-1 whitespace-nowrap shrink-0 hover:text-[#faf6f1] transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1px] after:w-0 hover:after:w-full after:bg-[#d49860] after:transition-all after:duration-200"
-            >
-              {item.label}
-            </a>
-          ))}
+          {SHOP_CONFIG.navigation.map((item) => {
+            const isActive = activeHref === item.href;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setActiveHref(item.href)}
+                aria-current={isActive ? 'location' : undefined}
+                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors ${
+                  isActive ? 'text-[#faf6f1]' : 'text-[#b8ada1] hover:text-[#faf6f1]'
+                }`}
+              >
+                {item.label}
+                {isActive && (
+                  <motion.span
+                    layoutId="header-active-nav"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] rounded-full bg-[#d49860]"
+                  />
+                )}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Zone 3: Single high-contrast shimmering primary CTA */}
@@ -108,16 +153,25 @@ export function Header({ cartCount, isShopOpen, shopStatusLabel, onOpenModal }: 
             className="pointer-events-auto md:hidden max-w-6xl mx-auto mt-2.5 rounded-2xl liquid-glass overflow-hidden px-5 pb-6 pt-3"
           >
             <nav className="relative z-10 flex flex-col" aria-label="Мобильная навигация">
-              {SHOP_CONFIG.navigation.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={handleLinkClick}
-                  className="py-3.5 text-base font-medium text-[#f5f1ec] border-b border-[var(--border-hairline)] last:border-b-0"
-                >
-                  {item.label}
-                </a>
-              ))}
+              {SHOP_CONFIG.navigation.map((item) => {
+                const isActive = activeHref === item.href;
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => handleLinkClick(item.href)}
+                    aria-current={isActive ? 'location' : undefined}
+                    className={`py-3.5 text-base font-medium border-b border-[var(--border-hairline)] last:border-b-0 flex items-center justify-between transition-colors ${
+                      isActive ? 'text-[#e3b282]' : 'text-[#f5f1ec]'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    {isActive && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#d49860]" aria-hidden="true" />
+                    )}
+                  </a>
+                );
+              })}
             </nav>
             <button
               type="button"

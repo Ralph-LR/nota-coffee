@@ -1,4 +1,5 @@
-import { ArrowUpRight, Phone } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, Check, Copy, Phone } from 'lucide-react';
 import { SHOP_CONFIG, type LegalDocId } from '../shopConfig';
 import { BrandMark } from './BrandMark';
 import { InteractiveMap } from './InteractiveMap';
@@ -9,6 +10,45 @@ interface ContactsSectionProps {
 }
 
 export function ContactsSection({ onOpenLegal }: ContactsSectionProps) {
+  const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const fullAddress = `${SHOP_CONFIG.location.city}, ${SHOP_CONFIG.location.streetAddress}`;
+
+  const handleCopyAddress = async () => {
+    try {
+      await navigator.clipboard.writeText(fullAddress);
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = fullAddress;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    setCopied(true);
+    if (copyTimerRef.current) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopied(false);
+    }, 2000);
+  };
+
   return (
     <>
       <section
@@ -47,9 +87,32 @@ export function ContactsSection({ onOpenLegal }: ContactsSectionProps) {
             <Reveal className="lg:col-span-5 rounded-[2rem] liquid-glass p-7 sm:p-10 flex flex-col justify-between gap-9">
               <div className="relative z-10 space-y-6">
                 <div className="pb-6 border-b border-[var(--border-hairline)]">
-                  <p className="text-xs text-[var(--text-muted)]">Адрес</p>
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="text-xs text-[var(--text-muted)]">Адрес</p>
+                    <button
+                      type="button"
+                      onClick={handleCopyAddress}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border cursor-pointer whitespace-nowrap shrink-0 surface-transition ${
+                        copied
+                          ? 'bg-[#d49860]/18 border-[#d49860]/45 text-[#f3caa0]'
+                          : 'bg-white/[0.04] border-white/[0.1] text-[#cfc3b6] hover:bg-white/[0.08] hover:border-white/25 hover:text-[#f6f2ed]'
+                      }`}
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 shrink-0" />
+                          <span>Скопировано</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5 shrink-0" />
+                          <span>Скопировать адрес</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
                   <p className="mt-2 font-display text-2xl sm:text-[1.75rem] font-medium text-[var(--text-primary)] leading-snug">
-                    {SHOP_CONFIG.location.city}, {SHOP_CONFIG.location.streetAddress}
+                    {fullAddress}
                   </p>
                   <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
                     {SHOP_CONFIG.location.landmark}
